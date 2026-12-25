@@ -1,0 +1,14 @@
+[Unit]
+Description=Minecraft Dynamic Minion Manager Daemon
+After=docker.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/minecraft/tools
+ExecStart=/opt/minecraft/tools/.venv/bin/python3 -u /opt/minecraft/tools/minecraft_minion_manager.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
