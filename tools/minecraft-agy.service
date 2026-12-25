@@ -1,0 +1,17 @@
+# Path: tools/minecraft-agy.service
+[Unit]
+Description=Minecraft AI Developer Partner Entity 'agy'
+After=docker.service minecraft-minion-manager.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/minecraft/tools
+ExecStart=/opt/minecraft/tools/.venv/bin/python3 -u /opt/minecraft/tools/minecraft_agy_player.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+
+# end of file: tools/minecraft-agy.service
