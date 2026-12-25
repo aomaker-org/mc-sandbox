@@ -1,0 +1,54 @@
+# Path: clouds-labs/docker/minecraft/compose.yaml
+# Docker Compose configuration for Velocity Proxy and Purpur Minecraft Server
+# Max Column: 80 Columns
+
+services:
+  velocity:
+    image: itzg/mc-proxy:latest
+    restart: unless-stopped
+    ports:
+      - "25565:25565"
+    environment:
+      - TYPE=VELOCITY
+      - VELOCITY_FORWARDING_MODE=MODERN
+      - VELOCITY_SECRET_FILE=/run/secrets/velocity_forwarding_secret
+    secrets:
+      - velocity_forwarding_secret
+    volumes:
+      - ./velocity:/server
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    attach: false
+
+  purpur:
+    profiles: ["disabled"]
+    image: itzg/minecraft-server:latest
+    restart: unless-stopped
+    # We do NOT expose 25565 to the host, forcing all traffic through Velocity.
+    # Expose RCON strictly on the sovereign WireGuard mesh interface (10.99.0.1).
+    ports:
+      - "10.99.0.1:25575:25575"
+    environment:
+      - EULA=TRUE
+      - TYPE=PURPUR
+      - VERSION=26.3
+      - ONLINE_MODE=FALSE
+      - INIT_MEMORY=2G
+      - MAX_MEMORY=4G
+      - USE_AIKAR_FLAGS=TRUE
+      - OPS=Gearek
+    volumes:
+      - ./purpur:/data
+    deploy:
+      resources:
+        limits:
+          memory: 4500M
+    attach: false
+
+secrets:
+  velocity_forwarding_secret:
+    file: ./forwarding.secret
+
+# end of file: clouds-labs/docker/minecraft/compose.yaml
