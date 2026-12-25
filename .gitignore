@@ -1,0 +1,17 @@
+# Secrets & runtime state (hydrated on demand)
+forwarding.secret
+*.secret
+.env
+whitelist*.json
+ops.json
+banned-*.json
+
+# World data, binaries, logs
+world/
+world_nether/
+world_the_end/
+*.jar
+logs/
+*.log
+__pycache__/
+*.pyc

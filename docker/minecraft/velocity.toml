@@ -1,0 +1,42 @@
+# Path: clouds-labs/docker/minecraft/velocity.toml
+# Configuration file for Velocity Proxy
+
+bind = "0.0.0.0:25565"
+motd = "Welcome to the AOMaker Sandbox!"
+show-max-players = 30
+player-limit = 30
+online-mode = false
+force-key-authentication = false
+prevent-client-proxy-connections = false
+announce-forge-server = false
+kick-existing-players = false
+ping-passthrough = "mods"
+player-info-forwarding-mode = "modern"
+forwarding-secret-file = "/run/secrets/velocity_forwarding_secret"
+
+[servers]
+lobby = "10.99.0.26:25566"
+fg26  = "10.99.0.26:25566"
+
+try = [
+  "lobby"
+]
+
+[forced-hosts]
+"oci.aomaker.org" = [ "oci" ]
+"fg26.aomaker.org" = [ "fg26" ]
+
+[advanced]
+connection-timeout = 5000
+read-timeout = 30000
+haproxy-protocol = false
+compression-threshold = 256
+compression-level = -1
+login-ratelimit = 3000
+
+[query]
+enabled = false
+port = 25565
+map = "Velocity"
+
+# end of file: clouds-labs/docker/minecraft/velocity.toml
