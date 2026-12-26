@@ -1,0 +1,57 @@
+# Path: ~/src/fekerr-dev/agents/mc/merlin/merlin_rules.toml
+# Merlin Interactive Rules & Player Permission Matrix
+# Max Column: 80 Columns
+
+[meta]
+version = "1.0.0"
+server_node = "oci-ampere-01"
+description = "Security permissions, home directories, and condition triggers for Merlin."
+
+[server]
+log_path = "/opt/minecraft/logs/latest.log"
+state_output = "/opt/merlin/merlin_state.json"
+rcon_host = "127.0.0.1"
+rcon_port = 25575
+poll_interval_seconds = 5
+
+[players.Gearek]
+allowed = true
+role = "admin"
+home_directory = "/home/fekerr"
+title = "High Architect"
+
+[players.fekerr]
+allowed = true
+role = "admin"
+home_directory = "/home/fekerr"
+title = "Fleet Commander"
+
+[players.Guest]
+allowed = false
+role = "visitor"
+title = "Wandering Traveler"
+
+# ------------------------------------------------------------------------------
+# Conditional Trigger Rules ("If This, Then That")
+# ------------------------------------------------------------------------------
+
+[[rules]]
+name = "player_login_welcome"
+trigger = "join"
+action = "broadcast"
+message = "[§5Merlin§r] Welcome back to the realm, §b{player}§r! The weave remains stable."
+
+[[rules]]
+name = "low_tps_alert"
+trigger = "tps_low"
+threshold = 17.5
+action = "broadcast"
+message = "[§5Merlin§r] §cDisturbances in the ether detected! Tick rate has dropped to {tps} TPS.§r"
+
+[[rules]]
+name = "player_death_condolence"
+trigger = "death"
+action = "broadcast"
+message = "[§5Merlin§r] §7Alas, {player} has fallen to the shadows. Seek their remnants before the void claims them.§r"
+
+# end of file: ~/src/fekerr-dev/agents/mc/merlin/merlin_rules.toml

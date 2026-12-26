@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "merlin-guardian": {
+      "command": "/home/fekerr/src/fekerr-dev/.venv/bin/python",
+      "args": [
+        "/home/fekerr/src/fekerr-dev/agents/mc/merlin/merlin_mcp.py"
+      ],
+      "env": {
+        "MERLIN_CONFIG": "/home/fekerr/src/fekerr-dev/agents/mc/merlin/merlin_rules.toml",
+        "MERLIN_STATE_PATH": "/home/fekerr/src/fekerr-dev/agents/mc/merlin/merlin_state.json"
+      }
+    }
+  }
+}
