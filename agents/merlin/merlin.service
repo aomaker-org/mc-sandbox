@@ -1,0 +1,28 @@
+# Path: ~/src/fekerr-dev/agents/mc/merlin/merlin.service
+# Systemd service configuration for Merlin Guardian on OCI
+# Max Column: 80 Columns
+
+[Unit]
+Description=Merlin Minecraft Server Guardian Daemon
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=fekerr
+Group=fekerr
+WorkingDirectory=/opt/merlin
+Environment=PYTHONUNBUFFERED=1
+Environment=MERLIN_CONFIG=/opt/merlin/merlin_rules.toml
+Environment=MERLIN_STATE_PATH=/opt/merlin/merlin_state.json
+Environment=MC_LOG_PATH=/opt/minecraft/logs/latest.log
+ExecStart=/opt/merlin/.venv/bin/python /opt/merlin/merlin_agent.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+
+# end of file: ~/src/fekerr-dev/agents/mc/merlin/merlin.service
