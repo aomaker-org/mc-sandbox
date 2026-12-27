@@ -77,6 +77,14 @@ class TestMerlinLogMonitor(unittest.TestCase):
         plain = process_log_line("<Gearek> T agy: help", guard)
         self.assertNotIn("server", plain)
 
+    def test_parse_not_secure_horizon_chat_line(self) -> None:
+        line = "[20:24:25] [Server thread/INFO]: [Not Secure] <Gearek> agy: are you there?"
+        ev = parse_chat_line(line)
+        self.assertIsNotNone(ev)
+        self.assertEqual(ev.timestamp, "20:24:25")
+        self.assertEqual(ev.sender, "Gearek")
+        self.assertEqual(ev.agy_command, "are you there?")
+
 
 if __name__ == "__main__":
     unittest.main()
