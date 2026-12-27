@@ -1,8 +1,8 @@
-"""Unit tests for scripts/merlin_log_monitor.py."""
+"""Unit tests for agents/merlin/merlin_log_monitor.py."""
 
 import unittest
 
-from scripts.merlin_log_monitor import (
+from agents.merlin.merlin_log_monitor import (
     EchoLoopGuard,
     build_drop_sign_commands,
     parse_chat_line,
