@@ -130,6 +130,7 @@ def process_log_line(
     line: str,
     guard: EchoLoopGuard,
     model_hook: Optional[ModelHook] = None,
+    server: Optional[str] = None,
 ) -> Optional[dict]:
     """Process one log line; return an action dict when triggered, else None."""
     event = parse_chat_line(line)
@@ -143,6 +144,8 @@ def process_log_line(
         "sender": event.sender,
         "command": event.agy_command,
     }
+    if server:
+        payload["server"] = server
     if model_hook is not None:
         reply = model_hook(payload)
         if reply is not None:
@@ -180,19 +183,20 @@ def main(argv: Optional[list[str]] = None) -> int:
     src.add_argument("--stdin", action="store_true", help="Read log lines from stdin")
     src.add_argument("--file", help="Read log lines from a file path")
     parser.add_argument("--ttl", type=float, default=10.0, help="Echo-loop dedupe TTL (seconds)")
+    parser.add_argument("--server", default=None, help="Server name tag to include in emitted JSONL events")
     args = parser.parse_args(argv)
 
     guard = EchoLoopGuard(ttl_seconds=args.ttl)
     if args.stdin:
         lines = sys.stdin
         for line in lines:
-            event = process_log_line(line, guard)
+            event = process_log_line(line, guard, server=args.server)
             if event is not None:
                 print(json.dumps(event), flush=True)
     else:
         with open(args.file, "r", encoding="utf-8", errors="replace") as f:
             for line in f:
-                event = process_log_line(line, guard)
+                event = process_log_line(line, guard, server=args.server)
                 if event is not None:
                     print(json.dumps(event), flush=True)
     return 0

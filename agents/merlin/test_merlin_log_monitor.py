@@ -69,6 +69,14 @@ class TestMerlinLogMonitor(unittest.TestCase):
         self.assertEqual(other["route"], "needs_agent")
         self.assertIsNone(other["reply"])
 
+    def test_process_log_line_includes_server_tag(self) -> None:
+        guard = EchoLoopGuard(ttl_seconds=10.0)
+        out = process_log_line("<Gearek> T agy: ping", guard, server="horizone-2641")
+        self.assertIsNotNone(out)
+        self.assertEqual(out["server"], "horizone-2641")
+        plain = process_log_line("<Gearek> T agy: help", guard)
+        self.assertNotIn("server", plain)
+
 
 if __name__ == "__main__":
     unittest.main()
