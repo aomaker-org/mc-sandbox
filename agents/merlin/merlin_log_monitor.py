@@ -148,3 +148,35 @@ def process_log_line(
         if reply is not None:
             payload["reply"] = reply
     return payload
+
+
+def main(argv: Optional[list[str]] = None) -> int:
+    """CLI emitting actionable `T agy:` events as JSONL."""
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(description="Merlin T agy: chat event extractor")
+    src = parser.add_mutually_exclusive_group(required=True)
+    src.add_argument("--stdin", action="store_true", help="Read log lines from stdin")
+    src.add_argument("--file", help="Read log lines from a file path")
+    parser.add_argument("--ttl", type=float, default=10.0, help="Echo-loop dedupe TTL (seconds)")
+    args = parser.parse_args(argv)
+
+    guard = EchoLoopGuard(ttl_seconds=args.ttl)
+    if args.stdin:
+        lines = sys.stdin
+        for line in lines:
+            event = process_log_line(line, guard)
+            if event is not None:
+                print(json.dumps(event), flush=True)
+    else:
+        with open(args.file, "r", encoding="utf-8", errors="replace") as f:
+            for line in f:
+                event = process_log_line(line, guard)
+                if event is not None:
+                    print(json.dumps(event), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
