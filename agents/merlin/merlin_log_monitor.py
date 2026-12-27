@@ -27,6 +27,7 @@ IGNORED_SENDER_PREFIXES = ("[merlin]", "[agy]", "[server]", "[system]")
 CHAT_LINE_RE = re.compile(
     r"^(?:\[(?P<ts>[^\]]+)\]\s*)?"
     r"(?:\[[^\]]+\]:\s*)?"
+    r"(?:\[Not Secure\]\s+)?"
     r"<(?P<sender>[^>]+)>\s*(?P<message>.+)$"
 )
 AGY_PREFIX_RE = re.compile(r"^(?:T\s+)?agy:\s*(?P<cmd>.+)$", re.IGNORECASE)
