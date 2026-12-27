@@ -150,6 +150,26 @@ def process_log_line(
     return payload
 
 
+def dispatch_agy_command(event: dict) -> dict:
+    """Fast, zero-token dispatcher for parsed `T agy:` events.
+
+    Handles trivial built-ins locally and flags everything else as
+    `needs_agent` so downstream local-SLM or AGY workers can pick it up.
+    """
+    cmd = (event.get("command") or "").strip()
+    cmd_lc = cmd.lower()
+    if cmd_lc == "ping":
+        return {"route": "local", "reply": "[Merlin] pong"}
+    if cmd_lc == "help":
+        return {
+            "route": "local",
+            "reply": "[Merlin] T agy: ping | help | status | <anything else -> agent>",
+        }
+    if cmd_lc == "status":
+        return {"route": "local", "reply": "[Merlin] watcher online"}
+    return {"route": "needs_agent", "reply": None}
+
+
 def main(argv: Optional[list[str]] = None) -> int:
     """CLI emitting actionable `T agy:` events as JSONL."""
     import argparse

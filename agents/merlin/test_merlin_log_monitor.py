@@ -5,6 +5,7 @@ import unittest
 from agents.merlin.merlin_log_monitor import (
     EchoLoopGuard,
     build_drop_sign_commands,
+    dispatch_agy_command,
     parse_chat_line,
     process_log_line,
 )
@@ -50,6 +51,23 @@ class TestMerlinLogMonitor(unittest.TestCase):
     def test_invalid_facing_raises(self) -> None:
         with self.assertRaises(ValueError):
             build_drop_sign_commands(0, 64, 0, ["x"], facing="UP")
+
+    def test_dispatch_agy_command(self) -> None:
+        self.assertEqual(
+            dispatch_agy_command({"command": "ping"})["route"],
+            "local",
+        )
+        self.assertEqual(
+            dispatch_agy_command({"command": "help"})["route"],
+            "local",
+        )
+        self.assertEqual(
+            dispatch_agy_command({"command": "status"})["route"],
+            "local",
+        )
+        other = dispatch_agy_command({"command": "build a bridge"})
+        self.assertEqual(other["route"], "needs_agent")
+        self.assertIsNone(other["reply"])
 
 
 if __name__ == "__main__":
